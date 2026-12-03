@@ -15,7 +15,8 @@ React + Vite + TypeScript + Tailwind, Supabase (database, auth, photo storage), 
 
 1. Sign up at supabase.com and create a project. Pick a region near India (Singapore or Mumbai).
 2. Open **SQL Editor**. Paste and run each file from `supabase/migrations`, in order:
-   `0001_schema.sql`, `0002_rls.sql`, `0003_rpc.sql`, `0004_seed.sql`.
+   `0001_schema.sql`, `0002_rls.sql`, `0003_rpc.sql`, `0004_seed.sql`, `0005_grants.sql`.
+   (Or paste `supabase/setup-all.sql`, which is all five in one file.)
 3. **Authentication > Providers > Email**: turn **off** "Confirm email" (so testers can sign in straight away).
 4. **Project settings > API**: copy the Project URL and the `anon public` key.
 5. Sign up in the app once with your own email, then in SQL Editor run:

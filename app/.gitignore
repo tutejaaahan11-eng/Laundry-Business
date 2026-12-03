@@ -5,3 +5,6 @@ dev-dist
 .env.local
 *.local
 .DS_Store
+
+.test-accounts.local
+dev.log
