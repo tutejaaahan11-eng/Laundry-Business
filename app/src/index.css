@@ -1,0 +1,84 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-ink: #0a2a4d;
+  --color-ink-soft: #1d3f66;
+  --color-brand: #1e88e5;
+  --color-brand-strong: #1670c0;
+  --color-sky: #e8f3fd;
+  --color-page: #f6f9fc;
+  --color-surface: #ffffff;
+  --color-line: #e3eaf2;
+  --color-muted: #5b6b7f;
+  --color-faint: #8b98a9;
+
+  --color-success: #17814f;
+  --color-success-soft: #e5f6ee;
+  --color-warning: #a96500;
+  --color-warning-soft: #fff3dd;
+  --color-danger: #c53434;
+  --color-danger-soft: #fdeaea;
+
+  --radius-card: 16px;
+  --radius-control: 12px;
+
+  --shadow-card: 0 4px 16px rgba(10, 42, 77, 0.06);
+  --shadow-pop: 0 12px 32px rgba(10, 42, 77, 0.16);
+
+  --animate-rise: rise 220ms ease-out both;
+  --animate-fade: fade 180ms ease-out both;
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    margin: 0;
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    font-feature-settings: 'tnum' 1;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-brand) 55%, transparent);
+    outline-offset: 2px;
+  }
+  /* iOS zooms into inputs below 16px */
+  input, select, textarea { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
